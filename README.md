@@ -38,6 +38,16 @@ Wait for `READY`. Enter a signed duty percentage such as `5` or `-5`, or enter `
 
 At startup the console sends zero current and waits for a valid VESC reply. A missing or corrupt reply or a VESC fault clears the requested duty. The console keeps polling. Once it prints `READY` again, enter a fresh duty command to run. The ESP8266 refreshes an active command every 100 ms. Enter `0` before closing the monitor.
 
+## Startup pulse example
+
+Power the VESC first, then upload the [startup example](src/startup_pulse.cpp).
+
+```sh
+pio run -e startup_pulse -t upload
+```
+
+At boot the ESP8266 sends 20% duty every 100 ms for about five seconds, then releases motor drive. Press **RST** on the ESP8266 to repeat.
+
 ## Console diagnostics
 
 | Code | Meaning |
