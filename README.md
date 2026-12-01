@@ -4,15 +4,15 @@ Control VESC duty from a USB serial console and read back motor status. The sket
 
 ## Wiring
 
-Power the ESP8266 dev board over USB and share ground with the A50S. The three connections in the photo are 3.3 V UART signals and ground.
+Power the ESP8266 dev board over USB. The diagram shows the two 3.3 V UART signal wires and the shared ground.
 
 | ESP8266 NodeMCU | A50S V2.2 |
 | --- | --- |
 | **D5 / GPIO14**, TX | **SDA / RX** |
 | **D6 / GPIO12**, RX | **SCL / TX** |
-| **G** directly below the printed **TX** | **GND** |
+| **G** directly below the printed **TX** | **GND** (bottom-right in the diagram) |
 
-![ESP8266 photo with D5, D6, and the lower ground pin marked](docs/esp8266-vesc-wiring.png)
+![Wires from the A50S connector pinout to the D5, D6, and lower G pads on the ESP8266 photo](docs/a50s-esp8266-wiring.png)
 
 The A50S shares its UART pins with SDA and SCL. Select the UART app to use them for VESC packets. [A50S V2.2 pin definitions](https://github.com/vedderb/bldc/blob/26af69484014b6771d02e68c22f4cb96645b5f22/hwconf/teamtriforceuk/a50s_v22/hw_a50s_v22_core.h#L148-L173)
 
